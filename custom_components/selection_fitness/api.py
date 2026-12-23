@@ -20,8 +20,8 @@ from .const import (
     API_VERSION,
     APP_VERSION,
     APP_VERSION_CODE,
-    BRAND_NAME,
     BODY_METRIC_TYPES,
+    BRAND_NAME,
     CARDIO_METRIC_TYPES,
 )
 
@@ -138,7 +138,7 @@ def compute_trend(sessions: list[dict[str, Any]], field: str = "weight") -> dict
         return {"direction": "stable", "slope_per_month": 0.0, "projected_next": round(mean_w, 1)}
     slope = sum((p[0] - mean_t) * (p[1] - mean_w) for p in pts) / denom  # kg pro Sekunde
     slope_month = slope * 86400 * 30
-    last_t, last_w = pts[-1]
+    last_w = pts[-1][1]
     # Prognose: nächster Wert bei durchschnittlichem Session-Abstand
     intervals = [pts[i][0] - pts[i - 1][0] for i in range(1, n)]
     avg_iv = sum(intervals) / len(intervals) if intervals else 0

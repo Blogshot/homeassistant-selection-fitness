@@ -1,0 +1,5 @@
+# Nur für die Entwicklung nötig — die Integration selbst hat keine
+# Abhängigkeiten (manifest.json "requirements": []), Home Assistant stellt
+# aiohttp, voluptuous und den Rest bereit.
+pytest>=8.0
+ruff>=0.6
