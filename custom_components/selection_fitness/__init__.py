@@ -19,7 +19,6 @@ from .api import (
 from .const import (
     CONF_BASE_URL,
     CONF_EMAIL,
-    CONF_MOBILE_API_URL,
     CONF_PASSWORD,
     DEFAULT_BASE_URL,
     DEFAULT_MOBILE_API_URL,

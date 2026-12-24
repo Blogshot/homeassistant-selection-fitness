@@ -1,0 +1,8 @@
+# Nur für die Entwicklung nötig — die Integration selbst hat keine
+# Abhängigkeiten (manifest.json "requirements": []), Home Assistant stellt
+# voluptuous und den Rest bereit. aiohttp wird hier trotzdem installiert,
+# weil api.py es auf Modulebene importiert und die Tests api.py ohne
+# Home Assistant laden.
+pytest>=8.0
+ruff>=0.6
+aiohttp>=3.9

@@ -1,0 +1,23 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "RUF"]
+ignore = [
+    # Zeilenlänge wird im Bestand nicht durchgängig eingehalten; das ist
+    # Kosmetik und kein Fehlerbild.
+    "E501",
+    # Der Text ist deutsch und nutzt typografische Gedankenstriche und ein
+    # Multiplikationszeichen absichtlich.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+    # "x" in "3x" ist hier die beabsichtigte Schreibweise.
+    "RUF005",
+    # Die "# noqa: BLE001"-Kommentare sind bewusste Vorab-Markierungen für
+    # eine später einzuschaltende Regel und keine toten Direktiven.
+    "RUF100",
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E501"]
